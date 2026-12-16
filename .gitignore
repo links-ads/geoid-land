@@ -1,0 +1,9 @@
+__pycache__/
+*.egg-info/
+.venv/
+# data, experiment outputs and logs
+data/
+outputs/
+logs/
+figures/
+lightning_logs/
