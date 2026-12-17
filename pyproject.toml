@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "geoid-land"
 version = "1.0.0"
-description = "GEOID-Land: a pan-European multi-seasonal land cover mapping dataset (code for the paper experiments)"
+description = "GEOID-Land: a pan-European dataset and benchmark for season-robust land cover mapping (code for the paper experiments)"
 readme = "README.md"
 license = { file = "LICENSE" }
 requires-python = ">=3.11"
@@ -40,7 +40,8 @@ dependencies = [
   "tqdm",
   "tensorboard>=2.13",
   "matplotlib>=3.8",
-  "huggingface_hub>=0.30",
+  "huggingface_hub>=1.0",
+  "httpx",
   "einops==0.8.0",
 ]
 

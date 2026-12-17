@@ -1,6 +1,6 @@
-# GEOID-Land: A Pan-European Multi-Seasonal Land Cover Mapping Dataset
+# GEOID-Land: a Pan-European Dataset and Benchmark for Season-Robust Land Cover Mapping
 
-Official code for the paper **"GEOID-Land: A Pan-European Multi-Seasonal Land Cover Mapping Dataset"**
+Official code for the paper **"GEOID-Land: a Pan-European Dataset and Benchmark for Season-Robust Land Cover Mapping"**
 (L. Barco, M. Galatola, E. Arnaudo, A. Bragagnolo, G. Chiriaco, C. Rossi, P. Garza).
 
 **Dataset:** [huggingface.co/datasets/links-ads/geoid-land](https://huggingface.co/datasets/links-ads/geoid-land) ·
@@ -73,16 +73,22 @@ U-TAE and TSViT are trained from scratch and need neither step.
 ## Dataset
 
 The dataset is hosted on the Hugging Face Hub: **[`links-ads/geoid-land`](https://huggingface.co/datasets/links-ads/geoid-land)**
-(see its dataset card for a full description). Download it into `data/geoid-land`, which is the `data.root` of every config:
+(see its dataset card for a full description). It is stored as WebDataset tar shards of GeoTIFFs (at most 1 GB each,
+per split and layer). `tools/download_dataset.py` downloads them, checks their sha256 and unpacks them into
+`data/geoid-land`, the `data.root` of every config:
 
 ```console
-$ python tools/download_dataset.py                       # full dataset, ~390 GB
-$ python tools/download_dataset.py --splits test         # test split only (e.g. to evaluate released models)
-$ python tools/download_dataset.py --splits train val --seasons SU   # summer images of train and val only
+$ python tools/download_dataset.py                                # full dataset, 350 GB
+$ python tools/download_dataset.py --split test                   # test split only, 105 GB (e.g. to evaluate released models)
+$ python tools/download_dataset.py --split train val --season SU  # summer images of train and val only
+$ python tools/download_dataset.py --tile PL007L2_SZCZECIN_32633_1   # one tile, all its seasons
+$ python tools/download_dataset.py --list                         # what would be downloaded, and its size
 ```
 
-Downloads resume if interrupted. To keep the data elsewhere, pass `--out /path/to/geoid-land` and either symlink
-it to `data/geoid-land` or change `root` in `configs/datasets/*.py` and `configs/multi_temporal/base_*.py`.
+With `--season` or `--tile`, only the selected files are read out of the shards by byte range. Otherwise whole shards
+are downloaded (peak disk usage: the selection plus `--workers` × 1 GB) and deleted once unpacked. Downloads resume if
+interrupted. To keep the data elsewhere, pass `--dest /path/to/parent` (the data goes to `<parent>/geoid-land`) and
+either symlink it to `data/geoid-land` or change `root` in `configs/datasets/*.py` and `configs/multi_temporal/base_*.py`.
 
 Layout:
 
@@ -144,7 +150,8 @@ geoid-land/
 │   └── tiling/            smooth sliding-window inference for full-tile predictions
 ├── tools/
 │   ├── launch.py              train / resume / test / test-experts
-│   ├── download_dataset.py    dataset download from the Hugging Face Hub
+│   ├── download_dataset.py    dataset download from the Hugging Face Hub (WebDataset shards -> data/geoid-land)
+│   ├── make_shards.py         builds the Hub shards from a local copy of the dataset (maintainers only)
 │   ├── download_pretrained.py Galileo-Tiny and Prithvi-EO-2.0 weights from the Hugging Face Hub
 │   ├── extract_results.py     test logs -> per-class TSV tables (results/)
 │   ├── plot_ss_heatmap.py     seasonal-gap heatmap
@@ -479,7 +486,7 @@ If you use the dataset or the code, please cite:
 
 ```bibtex
 @article{barco2026geoidland,
-  title   = {{GEOID-Land}: A Pan-European Multi-Seasonal Land Cover Mapping Dataset},
+  title   = {{GEOID-Land}: A Pan-European Dataset and Benchmark for Season-Robust Land Cover Mapping},
   author  = {Barco, Luca and Galatola, Marco and Arnaudo, Edoardo and Bragagnolo, Andrea and
              Chiriaco, Gaetano and Rossi, Claudio and Garza, Paolo},
   journal = {IEEE Access},
