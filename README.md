@@ -1,7 +1,7 @@
 # GEOID-Land: a Pan-European Dataset and Benchmark for Season-Robust Land Cover Mapping
 
 Official code for the paper **"GEOID-Land: a Pan-European Dataset and Benchmark for Season-Robust Land Cover Mapping"**
-(L. Barco, M. Galatola, E. Arnaudo, A. Bragagnolo, G. Chiriaco, C. Rossi, P. Garza).
+(L. Barco, M. Galatola, A. Bragagnolo, G. Chiriaco, C. Rossi, E. Arnaudo, P. Garza).
 
 **Dataset:** [huggingface.co/datasets/links-ads/geoid-land](https://huggingface.co/datasets/links-ads/geoid-land) ·
 **Code:** [github.com/links-ads/geoid-land](https://github.com/links-ads/geoid-land)
