@@ -488,7 +488,6 @@ If you use the dataset or the code, please cite:
   title   = {{GEOID-Land}: A Pan-European Dataset and Benchmark for Season-Robust Land Cover Mapping},
   author  = {Barco, Luca and Galatola, Marco and Arnaudo, Edoardo and Bragagnolo, Andrea and
              Chiriaco, Gaetano and Rossi, Claudio and Garza, Paolo},
-  journal = {IEEE Access},
   year    = {2026}
 }
 ```
