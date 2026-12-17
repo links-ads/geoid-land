@@ -151,7 +151,6 @@ geoid-land/
 ├── tools/
 │   ├── launch.py              train / resume / test / test-experts
 │   ├── download_dataset.py    dataset download from the Hugging Face Hub (WebDataset shards -> data/geoid-land)
-│   ├── make_shards.py         builds the Hub shards from a local copy of the dataset (maintainers only)
 │   ├── download_pretrained.py Galileo-Tiny and Prithvi-EO-2.0 weights from the Hugging Face Hub
 │   ├── extract_results.py     test logs -> per-class TSV tables (results/)
 │   ├── plot_ss_heatmap.py     seasonal-gap heatmap
